@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meme — ResizeIO</title>
+  <link rel="stylesheet" href="meme.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand"><a href="index.html">Resize<span>IO</span></a></div>
+    <nav class="top-nav">
+      <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+      <ul class="nav-links">
+        <li><a href="resize.html">Resize</a></li>
+        <li><a href="crop.html">Crop</a></li>
+        <li><a href="compress.html">Compress</a></li>
+        <li><a href="convert.html">Convert</a></li>
+        <li><a href="meme.html">Meme</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+<!--         <li><a href="login.html">Login</a></li>
+        <li><a href="signup.html">Signup</a></li> -->
+      </ul>
+    </nav>
+  </header>
+
+  <div class="ad-container left-ad"></div>
+  <main class="main">
+    <aside class="sidebar enhanced-sidebar">
+      <h3>Features</h3>
+      <ul class="feature-list">
+        <li><a href="#meme-generator" data-feature="meme-generator">Meme Generator</a></li>
+        <li><a href="#color-picker" data-feature="color-picker">Color Picker</a></li>
+        <li><a href="#rotate-image" data-feature="rotate-image">Rotate Image</a></li>
+        <li><a href="#flip-image" data-feature="flip-image">Flip Image</a></li>
+        <li><a href="#image-enlarger" data-feature="image-enlarger">Image Enlarger</a></li>
+      </ul>
+    </aside>
+
+    <section class="resize-section">
+      <h1>Create Your Meme</h1>
+      <section class="upload-section" id="uploadSection">
+        <h2>Upload Your Image</h2>
+        <div class="upload-box" id="uploadBox">
+          <div class="upload-icon">
+            <i class="fas fa-cloud-upload-alt"></i>
+          </div>
+          <p class="upload-text">Drag & Drop your image(s) here or select from your device</p>
+          <div class="upload-options">
+            <div class="upload-option-btn">
+              <i class="fas fa-desktop"></i> Device
+              <input type="file" class="file-input" id="memeFile" accept="image/*" multiple>
+            </div>
+            <div class="upload-option-btn" id="googleDriveBtn">
+              <i class="fab fa-google-drive"></i> Google Drive
+            </div>
+            <div class="upload-option-btn" id="dropboxBtn">
+              <i class="fab fa-dropbox"></i> Dropbox
+            </div>
+          </div>
+          <div class="url-upload">
+            <input type="text" class="url-input" placeholder="Paste image URL(s)" id="urlInput">
+            <button class="url-submit" id="urlSubmit">Upload</button>
+          </div>
+          <p class="file-size-note">Max file size: 10MB per image. Supported formats: JPG, PNG, GIF, WEBP</p>
+        </div>
+      </section>
+      <div class="image-preview" id="imagePreview" style="display: none;">
+        <div class="preview-container" id="previewContainer"></div>
+        <div class="preview-actions">
+          <button class="action-btn btn-remove" id="removeBtn">Remove</button>
+          <button class="action-btn btn-replace" id="replaceBtn">Replace Image</button>
+        </div>
+        <div class="controls" id="memeControls">
+          <div class="text-controls">
+            <div class="text-input-group">
+              <input type="text" id="textInput" placeholder="Enter text or click emoji button">
+              <button id="addTextBtn" class="action-btn">Add Text</button>
+              <button id="emojiBtn" class="action-btn">😀</button>
+            </div>
+            <div class="font-controls">
+              <select id="fontSelector">
+                <option value="Impact, sans-serif">Impact</option>
+                <option value="Arial, sans-serif">Arial</option>
+                <option value="'Comic Sans MS', cursive">Comic Sans</option>
+                <option value="'Times New Roman', serif">Times New Roman</option>
+                <option value="Verdana, sans-serif">Verdana</option>
+                <option value="'Courier New', monospace">Courier New</option>
+              </select>
+              <input type="color" id="textColorPicker" value="#ffffff">
+              <input type="number" id="textSize" min="10" max="100" value="32">
+            </div>
+          </div>
+          <div class="emoji-picker" id="emojiPicker" style="display: none;">
+            <div class="emoji-category">
+              <h4>Smileys & People</h4>
+              <div class="emoji-list">😀 😃 😄 😁 😆 😅 🤣 😂 🙂 🙃 😉 😊 😇 🥰 😍 🤩 😘 😗 ☺️ 😚 😙 🥲 😋 😛 😜 🤪 😝 🤑 🤗</div>
+            </div>
+            <div class="emoji-category">
+              <h4>Animals & Nature</h4>
+              <div class="emoji-list">🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐽 🐸 🐵 🙈 🙉 🙊 🐒 🐔 🐧 🐦 🐤 🐣 🐥 🦆 🦅 🦉 🦇</div>
+            </div>
+            <div class="emoji-category">
+              <h4>Food & Drink</h4>
+              <div class="emoji-list">🍏 🍎 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🫐 🍈 🍒 🍑 🥭 🍍 🥥 🥝 🍅 🍆 🥑 🥦 🥬 🥒 🌶 🫑 🌽 🥕 🫒 🧄 🧅</div>
+            </div>
+          </div>
+          <div class="row">
+            <button id="doMeme">Generate Meme & Download</button>
+          </div>
+        </div>
+        <div class="controls" id="colorPickerControls" style="display: none;">
+          <div class="color-picker-container">
+            <canvas id="colorPickerCanvas" width="300" height="300"></canvas>
+            <div class="color-preview" id="colorPreview"></div>
+            <div class="color-values">
+              <div class="color-value">
+                <label>HEX:</label>
+                <input type="text" id="hexValue" readonly>
+              </div>
+              <div class="color-value">
+                <label>RGB:</label>
+                <input type="text" id="rgbValue" readonly>
+              </div>
+              <div class="color-value">
+                <label>HSL:</label>
+                <input type="text" id="hslValue" readonly>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="controls" id="rotateControls" style="display: none;">
+          <div class="rotation-controls">
+            <button id="rotateLeftBtn" class="action-btn"><i class="fas fa-undo"></i> Rotate Left</button>
+            <button id="rotateRightBtn" class="action-btn"><i class="fas fa-redo"></i> Rotate Right</button>
+            <div class="slider-control">
+              <label for="rotateSlider">Rotation Angle: <span id="rotateValue">0</span>°</label>
+              <input type="range" id="rotateSlider" min="-180" max="180" value="0">
+            </div>
+          </div>
+        </div>
+        <div class="controls" id="flipControls" style="display: none;">
+          <div class="flip-controls">
+            <button id="flipHorizontalBtn" class="action-btn"><i class="fas fa-arrows-alt-h"></i> Flip Horizontal</button>
+            <button id="flipVerticalBtn" class="action-btn"><i class="fas fa-arrows-alt-v"></i> Flip Vertical</button>
+          </div>
+        </div>
+        <div class="controls" id="enlargeControls" style="display: none;">
+          <div class="enlarge-controls">
+            <div class="slider-control">
+              <label for="enlargeSlider">Enlarge: <span id="enlargeValue">100</span>%</label>
+              <input type="range" id="enlargeSlider" min="50" max="200" value="100">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="preview" id="resultPreview" style="display: none;">
+        <h3>Generated Meme(s)</h3>
+        <div id="resultContainer"></div>
+      </div>
+    </section>
+  </main>
+  <section class="why-choose-section">
+  <!-- <h2>Why Choose Our Meme Generator?</h2> -->
+  <div class="why-choose-content">
+    <div class="why-choose-item">
+      <i class="fas fa-font"></i>
+      <h3>Text Customization</h3>
+      <p>Multiple fonts, colors, and sizes to make your memes stand out.</p>
+    </div>
+    <div class="why-choose-item">
+      <i class="fas fa-image"></i>
+      <h3>Template Library</h3>
+      <p>Access hundreds of popular meme templates instantly.</p>
+    </div>
+    <div class="why-choose-item">
+      <i class="fas fa-upload"></i>
+      <h3>Custom Images</h3>
+      <p>Use your own images to create personalized memes.</p>
+    </div>
+    <div class="why-choose-item">
+      <i class="fas fa-layer-group"></i>
+      <h3>Layering Tools</h3>
+      <p>Position text precisely with advanced layering options.</p>
+    </div>
+    <div class="why-choose-item">
+      <i class="fas fa-share-alt"></i>
+      <h3>Easy Sharing</h3>
+      <p>Directly share your creations to social media platforms.</p>
+    </div>
+    <div class="why-choose-item">
+      <i class="fas fa-smile"></i>
+      <h3>Fun Effects</h3>
+      <p>Add stickers, filters, and effects to enhance your memes.</p>
+    </div>
+  </div>
+</section>
+  <div class="ad-container right-ad"></div>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-column">
+          <h3>Resize</h3>
+          <ul class="footer-links">
+            <li><a href="resize.html#image-resizer" data-feature="image-resizer">Image Resizer</a></li>
+            <li><a href="resize.html#bulk-image-resizer" data-feature="bulk-image-resizer">Bulk Image Resizer</a></li>
+            <li><a href="resize.html#resize-png" data-feature="resize-png">Resize PNG</a></li>
+            <li><a href="resize.html#resize-jpg" data-feature="resize-jpg">Resize JPG</a></li>
+            <li><a href="resize.html#resize-webp" data-feature="resize-webp">Resize WebP</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Crop</h3>
+          <ul class="footer-links">
+            <li><a href="crop.html#crop-image" data-feature="crop-image">Crop Image</a></li>
+            <li><a href="crop.html#crop-png" data-feature="crop-png">Crop PNG</a></li>
+            <li><a href="crop.html#crop-jpg" data-feature="crop-jpg">Crop JPG</a></li>
+            <li><a href="crop.html#crop-webp" data-feature="crop-webp">Crop WebP</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Compress</h3>
+          <ul class="footer-links">
+            <li><a href="compress.html#compress-image" data-feature="compress-image">Image Compressor</a></li>
+            <li><a href="compress.html#compress-png" data-feature="compress-png">PNG Compressor</a></li>
+            <li><a href="compress.html#compress-jpg" data-feature="compress-jpg">JPG Compressor</a></li>
+            <li><a href="compress.html#compress-webp" data-feature="compress-webp">WebP Compressor</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Convert & More</h3>
+          <ul class="footer-links">
+            <li><a href="convert.html#convert-image" data-feature="convert-image">Image Converter</a></li>
+            <li><a href="meme.html#meme-generator" data-feature="meme-generator">Meme Generator</a></li>
+            <li><a href="meme.html#color-picker" data-feature="color-picker">Color Picker</a></li>
+            <li><a href="pricing.html" data-feature="pricing">Pricing</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>ResizeIO</h3>
+          <ul class="footer-links">
+            <li><a href="about-us.html" data-feature="about-us">About Us</a></li>
+            <li><a href="blog.html" data-feature="blog">Blog</a></li>
+            <li><a href="careers.html" data-feature="careers">Careers</a></li>
+            <li><a href="contact.html" data-feature="contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2023 ResizeIO. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="meme.js"></script>
+</body>
+</html>

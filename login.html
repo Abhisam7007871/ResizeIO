@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login — ResizeIO</title>
+  <link rel="stylesheet" href="login.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand"><a href="index.html">Resize<span>IO</span></a></div>
+    <nav class="top-nav">
+      <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+      <ul class="nav-links">
+        <li><a href="resize.html">Resize</a></li>
+        <li><a href="crop.html">Crop</a></li>
+        <li><a href="compress.html">Compress</a></li>
+        <li><a href="convert.html">Convert</a></li>
+        <li><a href="meme.html">Meme</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="signup.html">Signup</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="ad-container left-ad"></div>
+  <main class="main">
+    <section class="login-section">
+      <h1>Login</h1>
+      <form class="login-form" id="loginForm">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter your password" required>
+        </div>
+        <button type="submit" class="submit-btn">Login</button>
+      </form>
+      <div class="social-login">
+        <p>Or login with</p>
+        <div class="social-buttons">
+          <button class="social-btn google" id="googleLogin"><i class="fab fa-google"></i> Google</button>
+          <button class="social-btn x" id="xLogin"><i class="fab fa-x-twitter"></i> X.com</button>
+          <button class="social-btn reddit" id="redditLogin"><i class="fab fa-reddit"></i> Reddit</button>
+          <button class="social-btn facebook" id="facebookLogin"><i class="fab fa-facebook-f"></i> Facebook</button>
+        </div>
+      </div>
+      <p class="signup-link">Don't have an account? <a href="signup.html">Sign up</a></p>
+    </section>
+  </main>
+  <section class="why-choose-section">
+  <!-- <h2>Benefits of Logging In</h2> -->
+  <div class="why-choose-content">
+    <div class="why-choose-item">
+      <i class="fas fa-history"></i>
+      <h3>Access History</h3>
+      <p>View and continue working on your recent projects.</p>
+    </div>
+    <div class="why-choose-item">
+      <i class="fas fa-cloud"></i>
+      <h3>Cloud Storage</h3>
+      <p>Save your work securely and access it from any device.</p>
+    </div>
+    <div class="why-choose-item">
+      <i class="fas fa-bolt"></i>
+      <h3>Faster Processing</h3>
+      <p>Priority processing for logged-in users.</p>
+    </div>
+    <div class="why-choose-item">
+      <i class="fas fa-cog"></i>
+      <h3>Personalized Settings</h3>
+      <p>Save your preferences and default configurations.</p>
+    </div>
+    <div class="why-choose-item">
+      <i class="fas fa-gift"></i>
+      <h3>Exclusive Features</h3>
+      <p>Access to premium tools even on free account.</p>
+    </div>
+    <div class="why-choose-item">
+      <i class="fas fa-shield-alt"></i>
+      <h3>Enhanced Security</h3>
+      <p>Additional security layers for your images and data.</p>
+    </div>
+  </div>
+</section>
+  <div class="ad-container right-ad"></div>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-column">
+          <h3>Resize</h3>
+          <ul class="footer-links">
+            <li><a href="resize.html#image-resizer" data-feature="image-resizer">Image Resizer</a></li>
+            <li><a href="resize.html#bulk-image-resizer" data-feature="bulk-image-resizer">Bulk Image Resizer</a></li>
+            <li><a href="resize.html#resize-png" data-feature="resize-png">Resize PNG</a></li>
+            <li><a href="resize.html#resize-jpg" data-feature="resize-jpg">Resize JPG</a></li>
+            <li><a href="resize.html#resize-webp" data-feature="resize-webp">Resize WebP</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Crop</h3>
+          <ul class="footer-links">
+            <li><a href="crop.html#crop-image" data-feature="crop-image">Crop Image</a></li>
+            <li><a href="crop.html#crop-png" data-feature="crop-png">Crop PNG</a></li>
+            <li><a href="crop.html#crop-jpg" data-feature="crop-jpg">Crop JPG</a></li>
+            <li><a href="crop.html#crop-webp" data-feature="crop-webp">Crop WebP</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Compress</h3>
+          <ul class="footer-links">
+            <li><a href="compress.html#compress-image" data-feature="compress-image">Image Compressor</a></li>
+            <li><a href="compress.html#compress-png" data-feature="compress-png">PNG Compressor</a></li>
+            <li><a href="compress.html#compress-jpg" data-feature="compress-jpg">JPG Compressor</a></li>
+            <li><a href="compress.html#compress-webp" data-feature="compress-webp">WebP Compressor</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Convert & More</h3>
+          <ul class="footer-links">
+            <li><a href="convert.html#convert-image" data-feature="convert-image">Image Converter</a></li>
+            <li><a href="meme.html#meme-generator" data-feature="meme-generator">Meme Generator</a></li>
+            <li><a href="meme.html##color-picker.html" data-feature="color-picker">Color Picker</a></li>
+            <li><a href="pricing.html" data-feature="pricing">Pricing</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>ResizeIO</h3>
+          <ul class="footer-links">
+            <li><a href="about-us.html" data-feature="about-us">About Us</a></li>
+            <li><a href="blog.html" data-feature="blog">Blog</a></li>
+            <li><a href="careers.html" data-feature="careers">Careers</a></li>
+            <li><a href="contact.html" data-feature="contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2023 ResizeIO. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="login.js"></script>
+</body>
+</html>

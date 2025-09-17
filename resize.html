@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Resize — ResizeIO</title>
+  <link rel="stylesheet" href="resize.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand"><a href="index.html">Resize<span>IO</span></a></div>
+    <nav class="top-nav">
+      <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+      <ul class="nav-links">
+        <li><a href="resize.html">Resize</a></li>
+        <li><a href="crop.html">Crop</a></li>
+        <li><a href="compress.html">Compress</a></li>
+        <li><a href="convert.html">Convert</a></li>
+        <li><a href="meme.html">Meme</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="ad-container left-ad">Ad Space</div>
+  
+  <div class="main-content-container">
+    <main class="main">
+      <aside class="sidebar enhanced-sidebar">
+        <h3>Features</h3>
+        <ul class="feature-list">
+          <li><a href="#image-resizer" data-feature="image-resizer">Image Resizer</a></li>
+          <li><a href="#bulk-image-resizer" data-feature="bulk-image-resizer">Bulk Image Resizer</a></li>
+          <li><a href="#resize-png" data-feature="resize-png">Resize PNG</a></li>
+          <li><a href="#resize-jpg" data-feature="resize-jpg">Resize JPG</a></li>
+          <li><a href="#resize-webp" data-feature="resize-webp">Resize WebP</a></li>
+        </ul>
+      </aside>
+
+      <section class="resize-section">
+        <h1>Resize Your Image</h1>
+        <section class="upload-section" id="uploadSection">
+          <h2>Upload Your Image</h2>
+          <div class="upload-box" id="uploadBox">
+            <div class="upload-icon">
+              <i class="fas fa-cloud-upload-alt"></i>
+            </div>
+            <p class="upload-text">Drag & Drop your image(s) here or select from your device</p>
+            <div class="upload-options">
+              <div class="upload-option-btn">
+                <i class="fas fa-desktop"></i> Device
+                <input type="file" class="file-input" id="resizeFile" accept="image/*" multiple>
+              </div>
+              <div class="upload-option-btn" id="googleDriveBtn">
+                <i class="fab fa-google-drive"></i> Google Drive
+              </div>
+              <div class="upload-option-btn" id="dropboxBtn">
+                <i class="fab fa-dropbox"></i> Dropbox
+              </div>
+            </div>
+            <div class="url-upload">
+              <input type="text" class="url-input" placeholder="Paste image URL(s)" id="urlInput">
+              <button class="url-submit" id="urlSubmit">Upload</button>
+            </div>
+            <p class="file-size-note">Max file size: 10MB per image. Supported formats: JPG, PNG, GIF, WEBP</p>
+          </div>
+        </section>
+        <div class="image-preview" id="imagePreview" style="display: none;">
+          <div class="preview-container" id="previewContainer"></div>
+          <div class="preview-actions">
+            <button class="action-btn btn-remove" id="removeBtn">Remove</button>
+            <button class="action-btn btn-replace" id="replaceBtn">Replace Image</button>
+          </div>
+          <div class="controls" id="resizeControls">
+            <div class="dimension-row">
+              <div class="dimension-input">
+                <label>Width (px)</label>
+                <input id="widthIn" type="number" placeholder="Width" min="1" />
+              </div>
+              <div class="dimension-input">
+                <label>Height (px)</label>
+                <input id="heightIn" type="number" placeholder="Height" min="1" />
+              </div>
+            </div>
+            <div class="row">
+              <button id="maintainAspectBtn">Maintain Aspect</button>
+              <button id="doResize">Resize & Download</button>
+            </div>
+          </div>
+        </div>
+        <div class="preview" id="resultPreview" style="display: none;">
+          <h3>Resized Image(s)</h3>
+          <div id="resultContainer"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  
+  <section class="why-choose-section">
+    <h2>Why Choose Our Resize Tool?</h2>
+    <div class="why-choose-content">
+      <div class="why-choose-item">
+        <i class="fas fa-expand-arrows-alt"></i>
+        <h3>Precise Dimensions</h3>
+        <p>Resize your images to exact dimensions without losing quality.</p>
+      </div>
+      <div class="why-choose-item">
+        <i class="fas fa-bolt"></i>
+        <h3>Fast Processing</h3>
+        <p>Quickly resize multiple images in seconds with our optimized algorithm.</p>
+      </div>
+      <div class="why-choose-item">
+        <i class="fas fa-vector-square"></i>
+        <h3>Aspect Ratio Control</h3>
+        <p>Maintain original proportions or customize as needed for your project.</p>
+      </div>
+      <div class="why-choose-item">
+        <i class="fas fa-layer-group"></i>
+        <h3>Batch Processing</h3>
+        <p>Resize multiple images at once to save time and effort.</p>
+      </div>
+      <div class="why-choose-item">
+        <i class="fas fa-mobile-alt"></i>
+        <h3>Device Optimization</h3>
+        <p>Perfectly sized images for web, mobile, social media, and print.</p>
+      </div>
+      <div class="why-choose-item">
+        <i class="fas fa-history"></i>
+        <h3>Undo/Redo Options</h3>
+        <p>Experiment freely with the ability to revert changes instantly.</p>
+      </div>
+    </div>
+  </section>
+  
+  <div class="ad-container right-ad">Ad Space</div>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-column">
+          <h3>Resize</h3>
+          <ul class="footer-links">
+            <li><a href="resize.html#image-resizer" data-feature="image-resizer">Image Resizer</a></li>
+            <li><a href="resize.html#bulk-image-resizer" data-feature="bulk-image-resizer">Bulk Image Resizer</a></li>
+            <li><a href="resize.html#resize-png" data-feature="resize-png">Resize PNG</a></li>
+            <li><a href="resize.html#resize-jpg" data-feature="resize-jpg">Resize JPG</a></li>
+            <li><a href="resize.html#resize-webp" data-feature="resize-webp">Resize WebP</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Crop</h3>
+          <ul class="footer-links">
+            <li><a href="crop.html#crop-image" data-feature="crop-image">Crop Image</a></li>
+            <li><a href="crop.html#crop-png" data-feature="crop-png">Crop PNG</a></li>
+            <li><a href="crop.html#crop-jpg" data-feature="crop-jpg">Crop JPG</a></li>
+            <li><a href="crop.html#crop-webp" data-feature="crop-webp">Crop WebP</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Compress</h3>
+          <ul class="footer-links">
+            <li><a href="compress.html#image-compressor" data-feature="image-compressor">Image Compressor</a></li>
+            <li><a href="compress.html#compress-png" data-feature="compress-png">PNG Compressor</a></li>
+            <li><a href="compress.html#compress-jpg" data-feature="compress-jpg">JPG Compressor</a></li>
+            <li><a href="compress.html#compress-webp" data-feature="compress-webp">WebP Compressor</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Convert & More</h3>
+          <ul class="footer-links">
+            <li><a href="convert.html#image-converter" data-feature="image-converter">Image Converter</a></li>
+            <li><a href="convert.html#svg-converter" data-feature="svg-converter">SVG Converter</a></li>
+            <li><a href="convert.html#png-converter" data-feature="png-converter">PNG Converter</a></li>
+            <li><a href="convert.html#jpg-converter" data-feature="jpg-converter">JPG Converter</a></li>
+            <li><a href="convert.html#gif-converter" data-feature="gif-converter">GIF Converter</a></li>
+            <li><a href="convert.html#webp-converter" data-feature="webp-converter">WEBP Converter</a></li>
+            <li><a href="convert.html#bmp-converter" data-feature="bmp-converter">BMP Converter</a></li>
+            <li><a href="meme.html#meme-generator" data-feature="meme-generator">Meme Generator</a></li>
+            <li><a href="meme.html##color-picker.html" data-feature="color-picker">Color Picker</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>ResizeIO</h3>
+          <ul class="footer-links">
+            <li><a href="about-us.html" data-feature="about-us">About Us</a></li>
+            <li><a href="pricing.html" data-feature="pricing">Pricing</a></li>
+            <li><a href="blog.html" data-feature="blog">Blog</a></li>
+            <li><a href="contact.html" data-feature="contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 ResizeIO. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+  <script src="resize.js"></script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crop Image - ResizeIO</title>
+  <link rel="stylesheet" href="crop.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand"><a href="index.html">Resize<span>IO</span></a></div>
+    <nav class="top-nav">
+      <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+      <ul class="nav-links">
+        <li><a href="resize.html">Resize</a></li>
+        <li><a href="crop.html">Crop</a></li>
+        <li><a href="compress.html">Compress</a></li>
+        <li><a href="convert.html">Convert</a></li>
+        <li><a href="meme.html">Meme</a></li>
+        <li><a href="pricing.html">Pricing</a></li>
+<!--         <li><a href="login.html">Login</a></li>
+        <li><a href="signup.html">Signup</a></li> -->
+      </ul>
+    </nav>
+  </header>
+
+  <div class="ad-container left-ad"></div>
+
+  <main class="main">
+    <aside class="enhanced-sidebar">
+      <h3>Features</h3>
+      <ul class="feature-list">
+        <li><a href="#crop-image" data-feature="crop-image">Crop Image</a></li>
+        <li><a href="#crop-png" data-feature="crop-png">Crop PNG</a></li>
+        <li><a href="#crop-jpg" data-feature="crop-jpg">Crop JPG</a></li>
+        <li><a href="#crop-webp" data-feature="crop-webp">Crop WebP</a></li>
+      </ul>
+    </aside>
+
+    <section class="resize-section">
+      <h1>Crop Your Image</h1>
+      <section class="upload-section" id="uploadSection">
+        <h2>Upload Your Image</h2>
+        <div class="upload-box" id="uploadBox">
+          <div class="upload-icon">
+            <i class="fas fa-cloud-upload-alt"></i>
+          </div>
+          <p class="upload-text">Drag & Drop your image(s) here or select from your device</p>
+          <div class="upload-options">
+            <div class="upload-option-btn">
+              <i class="fas fa-desktop"></i> Device
+              <input type="file" class="file-input" id="cropFile" accept="image/*" multiple>
+            </div>
+            <div class="upload-option-btn" id="googleDriveBtn">
+              <i class="fab fa-google-drive"></i> Google Drive
+            </div>
+            <div class="upload-option-btn" id="dropboxBtn">
+              <i class="fab fa-dropbox"></i> Dropbox
+            </div>
+          </div>
+          <div class="url-upload">
+            <input type="text" class="url-input" placeholder="Paste image URL(s)" id="urlInput">
+            <button class="url-submit" id="urlSubmit">Upload</button>
+          </div>
+          <p class="file-size-note">Max file size: 10MB per image. Supported formats: JPG, PNG, GIF, WEBP</p>
+        </div>
+      </section>
+      <div class="image-preview" id="imagePreview" style="display: none;">
+        <h3>Image Preview</h3>
+        <div class="preview-container" id="previewContainer"></div>
+        <div class="preview-actions">
+          <button class="action-btn btn-remove" id="removeBtn">Remove</button>
+          <button class="action-btn btn-replace" id="replaceBtn">Replace Image</button>
+        </div>
+        <div class="controls" id="cropControls" style="display: none;">
+          <div class="crop-buttons">
+            <button class="crop-btn" data-ratio="free">Custom</button>
+            <button class="crop-btn" data-ratio="1:1">1:1</button>
+            <button class="crop-btn" data-ratio="9:16">9:16</button>
+            <button class="crop-btn" data-ratio="4:3">4:3</button>
+            <button class="crop-btn" data-ratio="16:9">16:9</button>
+          </div>
+          <button class="action-btn" id="doCrop">Crop & Download</button>
+        </div>
+      </div>
+    </section>
+  </main>
+    <section class="why-choose-section">
+  <h2>Why Choose Our Crop Tool?</h2>
+  <div class="why-choose-content">
+    <div class="why-choose-item">
+      <i class="fas fa-crop-alt"></i>
+      <h3>Precision Cropping</h3>
+      <p>Pixel-perfect cropping with real-time preview for accuracy.</p>
+    </div>
+    <div class="why-choose-item">
+      <i class="fas fa-ruler-combined"></i>
+      <h3>Custom Aspect Ratios</h3>
+      <p>Choose from standard ratios or create your own custom dimensions.</p>
+    </div>
+    <div class="why-choose-item">
+      <i class="fas fa-eye"></i>
+      <h3>Focus Point Selection</h3>
+      <p>Ensure the most important parts of your image remain after cropping.</p>
+    </div>
+    <div class="why-choose-item">
+      <i class="fas fa-magic"></i>
+      <h3>Smart Suggestions</h3>
+      <p>AI-powered recommendations for optimal cropping based on image content.</p>
+    </div>
+    <div class="why-choose-item">
+      <i class="fas fa-sync"></i>
+      <h3>Rotation & Alignment</h3>
+      <p>Straighten images and adjust angles while cropping.</p>
+    </div>
+    <div class="why-choose-item">
+      <i class="fas fa-share-square"></i>
+      <h3>Multiple Export Options</h3>
+      <p>Save cropped images in various formats and quality settings.</p>
+    </div>
+  </div>
+</section>
+  <div class="ad-container right-ad"></div>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-column">
+          <h3>Resize</h3>
+          <ul class="footer-links">
+            <li><a href="resize.html#image-resizer" data-feature="image-resizer">Image Resizer</a></li>
+            <li><a href="resize.html#bulk-image-resizer" data-feature="bulk-image-resizer">Bulk Image Resizer</a></li>
+            <li><a href="resize.html#resize-png" data-feature="resize-png">Resize PNG</a></li>
+            <li><a href="resize.html#resize-jpg" data-feature="resize-jpg">Resize JPG</a></li>
+            <li><a href="resize.html#resize-webp" data-feature="resize-webp">Resize WebP</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Crop</h3>
+          <ul class="footer-links">
+            <li><a href="crop.html#crop-image" data-feature="crop-image">Crop Image</a></li>
+            <li><a href="crop.html#crop-png" data-feature="crop-png">Crop PNG</a></li>
+            <li><a href="crop.html#crop-jpg" data-feature="crop-jpg">Crop JPG</a></li>
+            <li><a href="crop.html#crop-webp" data-feature="crop-webp">Crop WebP</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Compress</h3>
+          <ul class="footer-links">
+            <li><a href="compress.html#image-compressor" data-feature="image-compressor">Image Compressor</a></li>
+            <li><a href="compress.html#compress-png" data-feature="compress-png">PNG Compressor</a></li>
+            <li><a href="compress.html#compress-jpg" data-feature="compress-jpg">JPG Compressor</a></li>
+            <li><a href="compress.html#compress-webp" data-feature="compress-webp">WebP Compressor</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Convert & More</h3>
+          <ul class="footer-links">
+            <li><a href="convert.html#image-converter" data-feature="image-converter">Image Converter</a></li>
+            <li><a href="convert.html#svg-converter" data-feature="svg-converter">SVG Converter</a></li>
+            <li><a href="convert.html#png-converter" data-feature="png-converter">PNG Converter</a></li>
+            <li><a href="convert.html#jpg-converter" data-feature="jpg-converter">JPG Converter</a></li>
+            <li><a href="convert.html#gif-converter" data-feature="gif-converter">GIF Converter</a></li>
+            <li><a href="convert.html#webp-converter" data-feature="webp-converter">WEBP Converter</a></li>
+            <li><a href="convert.html#bmp-converter" data-feature="bmp-converter">BMP Converter</a></li>
+            <li><a href="meme.html#meme-generator" data-feature="meme-generator">Meme Generator</a></li>
+            <li><a href="meme.html##color-picker.html" data-feature="color-picker">Color Picker</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>ResizeIO</h3>
+          <ul class="footer-links">
+            <li><a href="about-us.html" data-feature="about-us">About Us</a></li>
+            <li><a href="pricing.html" data-feature="pricing">Pricing</a></li>
+            <li><a href="blog.html" data-feature="blog">Blog</a></li>
+            <!-- <li><a href="careers.html" data-feature="careers">Careers</a></li> -->
+            <li><a href="contact.html" data-feature="contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 ResizeIO. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="crop.js"></script>
+</body>
+</html>
